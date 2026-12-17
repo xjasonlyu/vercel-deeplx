@@ -1,14 +1,14 @@
 # DeepLX Vercel
 
-Host a serverless translation API on Vercel, powered by the official [DeepLX](https://github.com/OwO-Network/DeepLX) Go
-implementation.
+Host a serverless translation API on Vercel, powered by the upstream [DLX](https://github.com/OwO-Network/DLX) (formerly
+DeepLX) Go implementation.
 
 ## Features
 
 - **Serverless by Design**: Built on a serverless architecture for superior scalability and simplicity.
 - **Effortless Deployment**: Deploy to Vercel with a single click and minimal configuration.
 - **Local Development Support**: Fully supports local development for testing and customization.
-- **Official DeepLX Compatibility**: Always stays in sync with the latest official `DeepLX` API.
+- **Upstream DLX Compatibility**: Runs the upstream `DLX` service directly, so the API behaves the same.
 
 ## Deploying on Vercel
 
@@ -20,8 +20,8 @@ Deploy your DeepLX translation API by clicking the button below.
 
 ## Running Locally
 
-To run/test this API locally, you need to install [Vercel CLI](https://vercel.com/docs/cli) and Go, and then run the
-following commands in your terminal:
+To run/test this API locally, you need to install [Vercel CLI](https://vercel.com/docs/cli) and Go 1.27 or later,
+and then run the following commands in your terminal:
 
 ```bash
 git clone https://github.com/xjasonlyu/vercel-deeplx.git
@@ -33,11 +33,11 @@ This will start a local dev server with the API running on `http://localhost:300
 
 ## Environments
 
-| Variable     | Description                           | Default |
-|--------------|---------------------------------------|---------|
-| `TOKEN`      | Access token to protect your API      | `NULL`  |
-| `PROXY`	     | The http proxy server address         | 	`NULL` |
-| `DL_SESSION` | DeepL Pro Account `dl_session` cookie | `NULL`  |
+| Variable     | Description                                                      | Default |
+|--------------|------------------------------------------------------------------|---------|
+| `TOKEN`      | Access token to protect your API                                 | `NULL`  |
+| `PROXY`      | The http proxy server address                                    | `NULL`  |
+| `DL_SESSION` | DeepL Pro OAuth access token (no longer the `dl_session` cookie) | `NULL`  |
 
 The above environment variables are optional and only need to be configured on Vercel when required.
 See [variables](https://deeplx.owo.network/install/variables.html) for more details.
@@ -61,12 +61,15 @@ curl -X POST https://your-deployment-url/translate \
   }'
 ```
 
+`text` can also be an array of strings, in which case `data` in the response is an array in the same order.
+
 For more detailed cURL usage and examples, see [here](https://deeplx.owo.network/integration/curl.html).
 
 ## Important Notes
 
 - **Rate Limiting**: Excessive requests may result in temporary blocking by DeepL. Please avoid sending too many
   requests in a short period.
+- **Text Length**: Each request is limited to 1,500 characters in total, across all texts.
 - **Usage Limitations**: This API is intended for personal or development use. For commercial use, consider subscribing
   to DeepL's official API.
 - **No Guarantee**: As this API relies on DeepL's public endpoints, functionality may break if DeepL changes their API.
@@ -74,12 +77,16 @@ For more detailed cURL usage and examples, see [here](https://deeplx.owo.network
 
 ## Auto Update
 
-- To manually update, go to the **Actions** tab and run the workflow.
-- This workflow is also automatically triggered on a daily basis.
+The **Upstream Sync** workflow only runs on forks. The deploy button above creates a standalone copy instead, so to
+receive updates, fork this repository and import your fork into Vercel.
+
+- Enable workflows in the **Actions** tab of your fork first, as GitHub disables them on forks by default.
+- The workflow then runs daily. To update right away, run it manually from the **Actions** tab.
+- If a sync fails because the update changes workflow files, click **Sync fork** on your fork's main page.
 
 ## Credits
 
-- [OwO-Network/DeepLX](https://github.com/OwO-Network/DeepLX)
+- [OwO-Network/DLX](https://github.com/OwO-Network/DLX)
 - [bropines/Deeplx-vercel](https://github.com/bropines/Deeplx-vercel)
 
 ## Contributing
