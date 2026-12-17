@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	deeplx "github.com/OwO-Network/DeepLX/service"
+	deeplx "github.com/OwO-Network/DLX/service"
 	"github.com/gin-gonic/gin"
 )
 
