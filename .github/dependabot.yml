@@ -7,10 +7,6 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
-    groups:
-      github-actions:
-        patterns:
-          - "*"
 
   - package-ecosystem: gomod
     directory: /
@@ -18,8 +14,3 @@ updates:
       interval: weekly
     commit-message:
       prefix: chore
-    groups:
-      go-minor-patch:
-        update-types:
-          - minor
-          - patch
