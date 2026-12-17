@@ -33,11 +33,11 @@ This will start a local dev server with the API running on `http://localhost:300
 
 ## Environments
 
-| Variable     | Description                                                      | Default |
-|--------------|------------------------------------------------------------------|---------|
-| `TOKEN`      | Access token to protect your API                                 | `NULL`  |
-| `PROXY`      | The http proxy server address                                    | `NULL`  |
-| `DL_SESSION` | DeepL Pro OAuth access token (no longer the `dl_session` cookie) | `NULL`  |
+| Variable     | Description                      | Default |
+|--------------|----------------------------------|---------|
+| `TOKEN`      | Access token to protect your API | `NULL`  |
+| `PROXY`      | The http proxy server address    | `NULL`  |
+| `DL_SESSION` | DeepL Pro OAuth access token     | `NULL`  |
 
 The above environment variables are optional and only need to be configured on Vercel when required.
 See [variables](https://deeplx.owo.network/install/variables.html) for more details.
