@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/OwO-Network/DLX v1.3.2
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-gonic/gin v1.13.0
 )
 
 require (
